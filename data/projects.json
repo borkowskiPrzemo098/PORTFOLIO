@@ -207,6 +207,19 @@
       "lead": "Narzędzia robocze dla firm, które porządkują dane i codzienną pracę zespołu.",
       "projects": [
         {
+          "shot": "MODERA",
+          "url": "https://borkowskiprzemo098.github.io/modera/index.html",
+          "title": "MODERA",
+          "category": "Aplikacja SaaS · generator treści",
+          "desc": "Wklejasz link do produktu i dostajesz gotowe reklamy Google i Facebook, opis do sklepu, mailingi i artykuły na bloga. Po polsku, w limitach znaków i w tonie marki.",
+          "tags": [
+            "SaaS",
+            "Marketing",
+            "E-commerce"
+          ],
+          "kind": "Projekt autorski"
+        },
+        {
           "shot": "NURT-CRM",
           "url": "https://borkowskiprzemo098.github.io/NURT-CRM/",
           "title": "NURT CRM",
