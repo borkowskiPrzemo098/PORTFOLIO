@@ -210,7 +210,7 @@ const collageItems = [
   ['c2', 'browser', 'TRZASK-PALARNIA', 0.5],
   ['c3', 'browser', 'AMBRA-RESTAURACJA', 0.9],
   ['c4', 'phone', 'LEAPY-m2', 1.4],
-  ['c5', 'phone', 'az-swiat-kolekcji-m', 1.3],
+  ['c5', 'phone', 'az-swiat-kolekcji-hero-m', 1.3],
   ['c6', 'phone', 'salonpieknoscinikola-m', 1.1],
   ['c7', 'browser', 'PORCELANA-KLINIKA', 0.7],
 ];
