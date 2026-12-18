@@ -252,7 +252,7 @@ for (const [i, a] of areas.entries()) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(a.title)} · PBDesign">`)
-    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://borkowskiprzemo098.github.io/PORTFOLIO/${a.page}">`);
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pbdesign.com.pl/${a.page}">`);
   const switcher = areas.map((b) => b.id === a.id
     ? `<span class="subnav__item is-on" aria-current="page">${esc(b.tab)} <b>${areaProjects(b).length}</b></span>`
     : `<a class="subnav__item" href="${b.page}">${esc(b.tab)} <b>${areaProjects(b).length}</b></a>`).join('');
