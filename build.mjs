@@ -207,11 +207,11 @@ const reelHtml = `
 // hero collage: real projects layered at different depths (CSS places .c1..c7)
 const collageItems = [
   ['c1', 'browser', 'az-classic-auto', 0.5],
-  ['c2', 'browser', 'TRZASK-PALARNIA', 0.5],
+  ['c2', 'browser', 'salonpieknoscinikola', 0.5],
   ['c3', 'browser', 'AMBRA-RESTAURACJA', 0.9],
   ['c4', 'phone', 'LEAPY-m2', 1.4],
   ['c5', 'phone', 'BARBERSHOP-hero-m', 1.3],
-  ['c6', 'phone', 'salonpieknoscinikola-m', 1.1],
+  ['c6', 'phone', 'TRZASK-PALARNIA-m', 1.1],
   ['c7', 'browser', 'PORCELANA-KLINIKA', 0.7],
 ];
 const collageHtml = '\n' + collageItems.map(([c, kind, s, d], i) => kind === 'browser'
