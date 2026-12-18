@@ -606,3 +606,5 @@ a.tile:hover .bphones .phone:nth-child(3) { transform: translateY(-8px) rotate(2
 .to-top:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) { .to-top:hover { background: #17603f; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+/* dark SFM screen: light metal edge so the phone stands out from the dark sites behind it */
+.collage .c5 .phone { box-shadow: 0 0 0 2px #b9b9be, 0 28px 56px -18px rgba(0, 0, 0, .6); }
