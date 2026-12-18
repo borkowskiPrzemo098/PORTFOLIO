@@ -360,3 +360,18 @@
   addEventListener('resize', update);
   update();
 })();
+
+/* Back to top: appears after one screen of scrolling */
+(() => {
+  const btn = document.querySelector('.to-top');
+  if (!btn) return;
+  const sync = () => btn.classList.toggle('is-on', scrollY > innerHeight * 0.9);
+  addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  btn.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const brand = document.querySelector('.nav .brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
+  sync();
+})();
