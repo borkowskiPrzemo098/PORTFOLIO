@@ -126,6 +126,32 @@
       "lead": "Strony kampanii dla AZ Aurum, działające w sklepie klienta. Jedna oferta i prosta droga do zamówienia.",
       "projects": [
         {
+          "shot": "az-classic-auto",
+          "url": "https://azaurum.pl/kolekcja_classic_auto,44",
+          "title": "Classic Auto",
+          "category": "Landing page · AZ Aurum",
+          "desc": "Kampania kolekcji 12 medali z legendarnymi autami PRL-u, otwierana Maluchem. Grafika w stylu dawnych etykiet zapałczanych, a formularz zamówienia z płatnością tuż pod pierwszym ekranem.",
+          "tags": [
+            "Landing page",
+            "Kampania",
+            "E-commerce"
+          ],
+          "kind": "Realizacja dla klienta"
+        },
+        {
+          "shot": "az-swiat-kolekcji",
+          "url": "https://azaurum.pl/swiat_kolekcji_az_aurum,45",
+          "title": "Świat kolekcji",
+          "category": "Landing page · AZ Aurum",
+          "desc": "Jedna strona, na której klient wybiera kolekcję numizmatów dla siebie albo na prezent. Wideo na otwarcie i pełnoekranowe slajdy, z których każdy prowadzi do swojej kolekcji.",
+          "tags": [
+            "Landing page",
+            "Wideo",
+            "Nawigacja po ofercie"
+          ],
+          "kind": "Realizacja dla klienta"
+        },
+        {
           "shot": "az-historia-zlotych-euro",
           "url": "https://azaurum.pl/historia_zlotych_euro,35",
           "title": "Historia Złotych Euro",

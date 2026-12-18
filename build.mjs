@@ -177,15 +177,13 @@ const bentoHtml = `
           ${phones(['ABYSS-m1', 'OSADA-m1', 'LINIA-m2'])}
         </a>
         <div class="tile tile--mini"><svg class="tile__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 7h4M14 25h4"/></svg><strong>Najpierw telefon.</strong><span>Każdy projekt zaczynam od ekranu, który masz w kieszeni.</span></div>
-        <div class="tile tile--mini tile--code"><pre aria-hidden="true"><code>&lt;section class="hero"&gt;
-  &lt;h1&gt;Twoja marka&lt;/h1&gt;
-&lt;/section&gt;</code></pre><strong>Kod pisany ręcznie.</strong><span>Lekko, szybko i bez gotowych szablonów.</span></div>
-        <div class="tile tile--mini tile--me">${pic('assets/portret-avatar.jpg', 160, 160)}<strong>Jedna osoba od A do Z.</strong><span>Projekt, kod i publikacja bez pośredników.</span></div>
+        <div class="tile tile--mini"><svg class="tile__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L6 18h9l-1 11 12-15h-9z"/></svg><strong>Szybkie ładowanie.</strong><span>Lekkie strony, które otwierają się od razu, także w telefonie.</span></div>
+        <div class="tile tile--mini tile--me">${pic('assets/portret-avatar.jpg', 160, 160)}<strong>Jedna osoba od A do Z.</strong><span>Projekt, wykonanie i publikacja bez pośredników.</span></div>
       </div>
       `;
 
 // reel: horizontal gallery of live work
-const featured = ['AMBRA-RESTAURACJA', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
+const featured = ['AMBRA-RESTAURACJA', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
 const reelHtml = `
       <div class="reel__track">${featured.map((s) => {
         const p = byShot[s];
@@ -208,12 +206,12 @@ const reelHtml = `
 
 // hero collage: real projects layered at different depths (CSS places .c1..c7)
 const collageItems = [
-  ['c1', 'browser', 'HORYZONT-NIERUCHOMOSCI', 0.5],
+  ['c1', 'browser', 'az-classic-auto', 0.5],
   ['c2', 'browser', 'TRZASK-PALARNIA', 0.5],
   ['c3', 'browser', 'AMBRA-RESTAURACJA', 0.9],
   ['c4', 'phone', 'LEAPY-m2', 1.4],
-  ['c5', 'phone', 'salonpieknoscinikola-m', 1.3],
-  ['c6', 'phone', 'ABYSS-m1', 1.1],
+  ['c5', 'phone', 'az-swiat-kolekcji-m', 1.3],
+  ['c6', 'phone', 'salonpieknoscinikola-m', 1.1],
   ['c7', 'browser', 'PORCELANA-KLINIKA', 0.7],
 ];
 const collageHtml = '\n' + collageItems.map(([c, kind, s, d], i) => kind === 'browser'
