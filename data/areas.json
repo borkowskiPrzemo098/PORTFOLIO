@@ -40,7 +40,7 @@
       "tab": "Gry mobilne",
       "title": "Gry mobilne",
       "em": "Gry",
-      "lead": "Gry w przeglądarce, projektowane pod telefon: od szybkiej zręcznościówki po strategię w 3D.",
+      "lead": "Gry w przeglądarce, projektowane pod telefon: od spokojnych łamigłówek po strategię w 3D.",
       "bullets": ["Grafika 2D i 3D, dźwięk i animacje", "Sterowanie dotykiem i zapis postępów", "Działają od razu, bez instalacji"],
       "groups": ["gry"],
       "stage": { "phones": ["ABYSS-m1", "OSADA-m1", "LINIA-m2"], "label": "ABYSS, Osada, Ostatnia Linia" }

@@ -416,6 +416,60 @@
             "Mobile"
           ],
           "kind": "Projekt autorski"
+        },
+        {
+          "shot": "MERGE-KINGDOM",
+          "phones": [
+            "MERGE-KINGDOM-m1",
+            "MERGE-KINGDOM-m2",
+            "MERGE-KINGDOM-m3"
+          ],
+          "url": "https://borkowskiprzemo098.github.io/merge-kingdom/",
+          "title": "Merge Kingdom",
+          "category": "Strategiczna gra w łączenie",
+          "desc": "Łączysz trzy takie same obiekty i próbujesz przetrwać dwanaście pór roku. Karty zmieniają zasady każdej partii, a zdobyte cegły odbudowują królestwo ukryte pod chmurami.",
+          "tags": [
+            "Phaser",
+            "Strategia",
+            "Karty"
+          ],
+          "kind": "Projekt autorski"
+        },
+        {
+          "shot": "WATERLIGHT",
+          "phones": [
+            "WATERLIGHT-m1",
+            "WATERLIGHT-m2",
+            "WATERLIGHT-m3"
+          ],
+          "url": "https://borkowskiprzemo098.github.io/waterlight/",
+          "title": "WATERLIGHT",
+          "category": "Relaksująca łamigłówka",
+          "desc": "Obracasz kanały, otwierasz źródło i patrzysz, jak woda płynie do celu. Poziomy nie mają końca, a sceneria się zmienia: jesienny ogród, śnieg, tropikalna laguna.",
+          "tags": [
+            "PixiJS",
+            "Łamigłówka",
+            "Animacja wody"
+          ],
+          "kind": "Projekt autorski"
+        },
+        {
+          "shot": "SHADOW-SWITCH",
+          "phones": [
+            "SHADOW-SWITCH-m1",
+            "SHADOW-SWITCH-m2",
+            "SHADOW-SWITCH-m3"
+          ],
+          "url": "https://borkowskiprzemo098.github.io/shadow-switch/",
+          "title": "SHADOW SWITCH",
+          "category": "Gra logiczna",
+          "desc": "Jedna plansza, dwa światy. Przełączasz światło i cień, żeby odsłonić drogę, zebrać kryształy i dojść do bramy. 40 poziomów bez limitu czasu.",
+          "tags": [
+            "Phaser",
+            "Logika",
+            "40 poziomów"
+          ],
+          "kind": "Projekt autorski"
         }
       ]
     },
