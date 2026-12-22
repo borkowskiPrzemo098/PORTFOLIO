@@ -249,6 +249,19 @@
             "SEO"
           ],
           "kind": "Projekt autorski"
+        },
+        {
+          "shot": "SKALA",
+          "url": "https://borkowskiprzemo098.github.io/skala/",
+          "title": "SKALA",
+          "category": "Podróż 3D przez kosmos",
+          "desc": "Lot z Drogi Mlecznej na Ziemię w jednym ciągłym ujęciu. Wybierasz miejsce, od sąsiednich gwiazd po Wezuwiusz, i lecisz je zobaczyć. Miarka z boku pokazuje, jak duży obszar masz przed sobą.",
+          "tags": [
+            "3D",
+            "Edukacja",
+            "Astronomia"
+          ],
+          "kind": "Projekt autorski"
         }
       ],
       "short": "Portale"
