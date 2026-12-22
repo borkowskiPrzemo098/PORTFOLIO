@@ -129,6 +129,19 @@
             "Formularz"
           ],
           "kind": "Projekt autorski"
+        },
+        {
+          "shot": "PAK",
+          "url": "https://borkowskiprzemo098.github.io/pak-kwiaciarnia/",
+          "title": "Pąk",
+          "category": "Kwiaciarnia z dostawą · Warszawa",
+          "desc": "Klient wybiera bukiet na daną okazję, dopisuje kilka słów na bileciku i od razu widzi, jak będzie wyglądał. Do tego kwiaty w sezonie, dzień dostawy i osobna strona na śluby.",
+          "tags": [
+            "Zamówienia",
+            "Dostawa",
+            "Kwiaty"
+          ],
+          "kind": "Projekt autorski"
         }
       ],
       "short": "Sklepy"
