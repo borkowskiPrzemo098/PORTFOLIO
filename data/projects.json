@@ -269,7 +269,7 @@
     {
       "id": "aplikacje",
       "title": "Aplikacje webowe",
-      "lead": "Narzędzia robocze dla firm, które porządkują dane i codzienną pracę zespołu.",
+      "lead": "Aplikacje działające w przeglądarce: od paneli, które porządkują pracę zespołu, po pomysły dla każdego.",
       "projects": [
         {
           "shot": "MODERA",
@@ -294,6 +294,19 @@
             "Aplikacja",
             "Dashboard",
             "Dane"
+          ],
+          "kind": "Projekt autorski"
+        },
+        {
+          "shot": "NASZE-MIEJSCE",
+          "url": "https://borkowskiprzemo098.github.io/nasze-miejsce/",
+          "title": "Nasze miejsce",
+          "category": "Makieta 3D z adresu · prezent",
+          "desc": "Wpisujesz ważny dla Was adres, a aplikacja buduje z niego makietę 3D na drewnianej podstawie, z sercem na domu i własnym napisem na tabliczce. Gotową wysyłasz bliskiej osobie linkiem.",
+          "tags": [
+            "3D",
+            "Mapy",
+            "Prezent"
           ],
           "kind": "Projekt autorski"
         }
