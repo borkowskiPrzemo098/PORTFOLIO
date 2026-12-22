@@ -23,7 +23,7 @@
   const links = $$('.nav__links a');
   const spy = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    links.forEach((a) => (a.getAttribute('href') === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    links.forEach((a) => ((a.getAttribute('href') === `#${e.target.id}` || a.getAttribute('href') === `${e.target.id}.html`) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['co-buduje', 'realizacje', 'o-mnie', 'wspolpraca', 'faq'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 

@@ -189,7 +189,7 @@ const bentoHtml = `
           ${phones(['LEAPY-m2', 'LEAPY-m3', 'SILECZKOMAT-m2'])}
         </a>
         <a class="tile tile--games" href="${areaById.gry.page}">
-          <span class="tile__txt"><span class="tile__k">Gry mobilne</span><strong>Od zręcznościówki po strategię 3D.</strong>${go('gry')}</span>
+          <span class="tile__txt"><span class="tile__k">Gry mobilne</span><strong>Od zręcznościówki po strategię&nbsp;3D.</strong>${go('gry')}</span>
           ${phones(['ABYSS-m1', 'OSADA-m1', 'LINIA-m2'])}
         </a>
         <a class="tile tile--3d" href="${areaById['3d'].page}">
@@ -202,6 +202,7 @@ const bentoHtml = `
       </div>
       `;
 
+const nProjAll = allProjects.length;
 // reel: horizontal gallery of live work
 const featured = ['AMBRA-RESTAURACJA', 'BRZEG-3D', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
 const reelHtml = `
@@ -217,7 +218,7 @@ const reelHtml = `
         </a>`;
       }).join('')}
         <div class="rcard rcard--all">
-          <strong>Wszystkie realizacje</strong>
+          <strong><a href="realizacje.html">Wszystkie realizacje<span>${nProjAll}</span></a></strong>
           <ul>${areas.map((a) => `<li><a href="${a.page}">${esc(a.tab)}<span>${count(a.id)}</span></a></li>`).join('')}</ul>
         </div>
       </div>
@@ -263,6 +264,9 @@ const header = cut('<header class="nav"', '<main');
 const contactSec = cut('  <section class="contact', '</main>');
 const tail = cut('<footer class="foot">');
 const toHome = (s) => s.replace(/href="#(?!kontakt")([\w-]+)"/g, 'href="index.html#$1"').replace(/href="#top"/g, 'href="index.html"');
+const allChip = (on) => on
+  ? `<span class="subnav__item is-on" aria-current="page">Wszystkie <b>${nProj}</b></span>`
+  : `<a class="subnav__item" href="realizacje.html">Wszystkie <b>${nProj}</b></a>`;
 for (const [i, a] of areas.entries()) {
   const ps = areaProjects(a);
   const gs = a.groups.map((id) => groupById[id]).filter(Boolean);
@@ -273,7 +277,7 @@ for (const [i, a] of areas.entries()) {
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(a.title)} · PBDesign">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="https://pbdesign.com.pl/${a.page}">`);
-  const switcher = areas.map((b) => b.id === a.id
+  const switcher = allChip(false) + areas.map((b) => b.id === a.id
     ? `<span class="subnav__item is-on" aria-current="page">${esc(b.tab)} <b>${areaProjects(b).length}</b></span>`
     : `<a class="subnav__item" href="${b.page}">${esc(b.tab)} <b>${areaProjects(b).length}</b></a>`).join('');
   const next = areas[(i + 1) % areas.length];
@@ -301,4 +305,55 @@ ${contactSec}</main>
 ${toHome(tail)}`;
   writeFileSync(a.page, page);
 }
-console.log(`built: index + ${areas.length} subpages, ${nProj} projects, contact rows: ${rows.length}`);
+
+// ---- all projects on one page, grouped by area. Rows are filled exactly (3 per row, 2 when a remainder would leave a hole)
+const rowSizes = (n) => { const out = []; while (n > 4) { out.push(3); n -= 3; } if (n === 4) out.push(2, 2); else if (n) out.push(n); return out; };
+const mini = (p, cols) => {
+  const media = p.phones
+    ? `<span class="mini__media mini__media--app">${p.phones.map((s) => `<span class="phone">${pic(`shots/${s}.jpg`, 390, 844)}</span>`).join('')}</span>`
+    : `<span class="mini__media">${pic(`shots/${p.shot}.jpg`, 1440, 900, `${p.title}, widok strony`)}</span>`;
+  const own = p.gallery ? 'konfigurator-3d.html' : null;
+  return `
+          <a class="mini mini--${cols}" href="${own || p.url}"${own ? '' : ' target="_blank" rel="noopener"'}>
+            ${media}
+            <span class="mini__body"><span class="mini__title">${esc(p.title)}</span><span class="mini__cat">${esc(p.category)}</span>${p.kind === 'Realizacja dla klienta' ? '<span class="card__kind card__kind--client">Realizacja dla klienta</span>' : ''}</span>
+          </a>`;
+};
+const allSections = areas.map((a) => {
+  const ps = areaProjects(a);
+  const cols = rowSizes(ps.length).flatMap((c) => Array(c).fill(c));
+  return `
+      <section class="all__group" id="${a.id}" aria-labelledby="all-${a.id}">
+        <div class="all__head"><h2 id="all-${a.id}">${esc(a.title)}</h2><a class="link-more" href="${a.page}">${ps.length > 1 ? 'Zobacz opisy' : 'Zobacz szczegóły'}<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></a></div>
+        <div class="all__grid">${ps.map((p, i) => mini(p, cols[i])).join('')}
+        </div>
+      </section>`;
+}).join('');
+const allDesc = `Wszystkie realizacje Przemysława Borkowskiego (PBDesign): ${nProj} ${pl(nProj, 'projekt', 'projekty', 'projektów')} w ${areas.length} kategoriach. Strony, landing page, aplikacje, gry i konfigurator 3D.`;
+const allHead = head
+  .replace(/<title>[^<]*<\/title>/, '<title>Wszystkie realizacje · PBDesign</title>')
+  .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(allDesc)}">`)
+  .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="Wszystkie realizacje · PBDesign">')
+  .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="https://pbdesign.com.pl/realizacje.html">');
+writeFileSync('realizacje.html', `${allHead}
+<a class="skip" href="#realizacje">Przejdź do realizacji</a>
+
+${toHome(header)}<main id="top" class="subpage">
+  <section class="subhero cases" aria-labelledby="sub-title">
+    <div class="wrap">
+      <a class="back" href="index.html"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M9 4.5L3.5 10 9 15.5"/></svg>Strona główna</a>
+      <h1 id="sub-title">Wszystkie <em>realizacje</em></h1>
+      <p class="subhero__lead">${nProj} ${pl(nProj, 'projekt', 'projekty', 'projektów')} w&nbsp;${areas.length} kategoriach. Każdy działa online, więc możesz go otworzyć i&nbsp;sprawdzić.</p>
+      <nav class="subnav" aria-label="Kategorie realizacji">${allChip(true)}${areas.map((a) => `<a class="subnav__item" href="#${a.id}">${esc(a.tab)} <b>${areaProjects(a).length}</b></a>`).join('')}</nav>
+    </div>
+  </section>
+
+  <div class="subwork all" id="realizacje">
+    <div class="wrap">${allSections}
+    </div>
+  </div>
+
+${contactSec}</main>
+
+${toHome(tail)}`);
+console.log(`built: index + ${areas.length + 1} subpages, ${nProj} projects, contact rows: ${rows.length}`);
