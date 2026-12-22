@@ -204,7 +204,7 @@ const bentoHtml = `
 
 const nProjAll = allProjects.length;
 // reel: horizontal gallery of live work
-const featured = ['AMBRA-RESTAURACJA', 'BRZEG-3D', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
+const featured = ['AMBRA-RESTAURACJA', 'TRZCINY', 'BRZEG-3D', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
 const reelHtml = `
       <div class="reel__track">${featured.map((s) => {
         const p = byShot[s];
@@ -233,7 +233,7 @@ const collageItems = [
   ['c4', 'phone', 'LEAPY-m2', 1.4],
   ['c5', 'phone', 'BARBERSHOP-hero-m', 1.3],
   ['c6', 'phone', 'TRZASK-PALARNIA-m', 1.1],
-  ['c7', 'browser', 'PORCELANA-KLINIKA', 0.7],
+  ['c7', 'browser', 'TRZCINY', 0.7],
 ];
 const collageHtml = '\n' + collageItems.map(([c, kind, s, d], i) => kind === 'browser'
   ? `      <span class="ci ${c}" data-depth="${d}"><span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></span>${pic(`shots/small/${s}.jpg`, 1440, 900, byShot[s] ? byShot[s].title : '', c === 'c3')}</span></span>`

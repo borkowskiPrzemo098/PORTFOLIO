@@ -739,3 +739,13 @@ a.tile--3d:hover .tile__house img { transform: scale(1.03); }
   .rcard__title { font-size: 1.3rem; }
   .rcard__cat, .rcard__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* phone hero with Trzciny: two big screens in a cascade, phones fanned out in front */
+@media (max-width: 760px) {
+  .collage { aspect-ratio: 390 / 790; }
+  .collage .c1 { top: 1.5%; }
+  .collage .c3 { top: 15.8%; }
+  .collage .c7 { display: block; left: 6%; width: 88%; top: 41.5%; bottom: auto; z-index: 3; transform: none; }
+  .collage .c4, .collage .c6 { top: 64.5%; z-index: 4; }
+  .collage .c5 { top: 63.5%; z-index: 5; }
+}
