@@ -366,6 +366,50 @@
           "kind": "Projekt autorski"
         }
       ]
+    },
+    {
+      "id": "3d",
+      "title": "Konfiguratory 3D",
+      "short": "3D",
+      "lead": "Produkt, który klient ogląda, zmienia i wycenia sam, prosto w przeglądarce.",
+      "projects": [
+        {
+          "shot": "BRZEG-3D",
+          "url": "https://borkowskiprzemo098.github.io/brzeg-domy/",
+          "title": "Brzeg",
+          "category": "Konfigurator domów modułowych · 3D",
+          "desc": "Klient składa dom nad wodą z gotowych części, wybiera elewację, zdejmuje dach i zagląda do środka. Cenę i metraż widzi od razu, a gotowy projekt wysyła rodzinie jednym linkiem.",
+          "tags": [
+            "3D na żywo",
+            "Konfigurator",
+            "Wycena"
+          ],
+          "kind": "Projekt autorski",
+          "go": "Złóż swój dom",
+          "gallery": [
+            [
+              "czesci",
+              "Dom rozłożony na części",
+              "Każdy moduł ma swoją nazwę, metraż i cenę. Suma liczy się sama."
+            ],
+            [
+              "wnetrze",
+              "Widok bez dachu",
+              "Pokoje, meble i metraż widać z góry, bez czytania rzutów."
+            ],
+            [
+              "dzien",
+              "Słońce o każdej godzinie",
+              "Suwak pokazuje, kiedy światło wpada do salonu i jak zmienia się dom."
+            ],
+            [
+              "zima",
+              "Pory roku i wieczór",
+              "Ten sam dom zimą, w śniegu i z zapalonymi lampami."
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

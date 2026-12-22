@@ -44,6 +44,17 @@
       "bullets": ["Grafika 2D i 3D, dźwięk i animacje", "Sterowanie dotykiem i zapis postępów", "Działają od razu, bez instalacji"],
       "groups": ["gry"],
       "stage": { "phones": ["ABYSS-m1", "OSADA-m1", "LINIA-m2"], "label": "ABYSS, Osada, Ostatnia Linia" }
+    },
+    {
+      "id": "3d",
+      "page": "konfigurator-3d.html",
+      "tab": "Konfigurator 3D",
+      "title": "Konfigurator 3D",
+      "em": "3D",
+      "lead": "Klient składa produkt sam, ogląda go z każdej strony i od razu widzi cenę. Bez instalowania czegokolwiek.",
+      "bullets": ["Model 3D działający w przeglądarce", "Cena liczona na bieżąco", "Gotowa konfiguracja pod jednym linkiem"],
+      "groups": ["3d"],
+      "stage": { "browser": "BRZEG-3D", "phone": "BRZEG-3D-m", "label": "Brzeg · domy modułowe" }
     }
   ]
 }

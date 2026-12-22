@@ -44,7 +44,23 @@ const card = (p, layout) => `
               <span class="card__go">${p.phones ? (isGame(p) ? 'Zagraj' : 'Otwórz aplikację') : 'Zobacz stronę na żywo'} ${arrow}</span>
             </span>
           </a>`;
-const groupHtml = (g, showHead) => `
+const nb = (s) => esc(s).replace(/(?<=^|[\s(])([aiouwz]) (?=\S)/gi, '$1&nbsp;');
+// single showcase project: big screen, copy and a gallery of close-ups
+const feature = (p) => `
+      <article class="feat">
+        <a class="feat__stage" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(p.title)}, otwórz projekt">
+          <span class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="shots/${p.shot}.jpg" alt="${esc(p.title)}, widok na komputerze" width="1440" height="900" fetchpriority="high" decoding="async"></span>
+          <span class="phone feat__phone"><img src="shots/${p.shot}-m.jpg" alt="${esc(p.title)}, widok na telefonie" width="390" height="844" decoding="async"></span>
+        </a>
+        <div class="feat__body">
+          <div><h2>${esc(p.title)}</h2><p class="feat__cat">${esc(p.category)} · ${esc(p.kind.toLowerCase())}</p></div>
+          <div><p class="feat__desc">${nb(p.desc)}</p><a class="btn btn--wine" href="${p.url}" target="_blank" rel="noopener">${esc(p.go)} ${arrow}</a></div>
+        </div>
+        <ul class="feat__grid">${p.gallery.map(([s, t, d]) => `
+          <li>${img(`shots/${p.shot}-${s}.jpg`, 1000, 667, `${p.title}: ${t.toLowerCase()}`)}<h3>${esc(t)}</h3><p>${nb(d)}</p></li>`).join('')}
+        </ul>
+      </article>`;
+const groupHtml = (g, showHead) => g.projects.length === 1 && g.projects[0].gallery ? feature(g.projects[0]) : `
       <div class="group" id="${g.id}">${showHead ? `
         <div class="group__head">
           <h2>${esc(g.title)}</h2>
@@ -176,6 +192,10 @@ const bentoHtml = `
           <span class="tile__txt"><span class="tile__k">Gry mobilne</span><strong>Od zręcznościówki po strategię 3D.</strong>${go('gry')}</span>
           ${phones(['ABYSS-m1', 'OSADA-m1', 'LINIA-m2'])}
         </a>
+        <a class="tile tile--3d" href="${areaById['3d'].page}">
+          <span class="tile__txt"><span class="tile__k">Konfigurator 3D</span><strong>Dom, który klient składa sam.</strong><span class="tile__d">Dodaje pokoje, zmienia elewację i&nbsp;od razu widzi cenę.</span><span class="tile__go">Zobacz projekt<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></span></span>
+          <span class="tile__house">${pic('shots/BRZEG-3D-kafel.jpg', 860, 560)}</span>
+        </a>
         <div class="tile tile--mini"><svg class="tile__ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 7h4M14 25h4"/></svg><strong>Najpierw telefon.</strong><span>Każdy projekt zaczynam od ekranu, który masz w kieszeni.</span></div>
         <div class="tile tile--mini"><svg class="tile__ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L6 18h9l-1 11 12-15h-9z"/></svg><strong>Szybkie ładowanie.</strong><span>Lekkie strony, które otwierają się od razu, także w telefonie.</span></div>
         <div class="tile tile--mini tile--me">${pic('assets/portret-avatar.jpg', 160, 160)}<strong>Jedna osoba od A do Z.</strong><span>Projekt, wykonanie i publikacja bez pośredników.</span></div>
@@ -183,7 +203,7 @@ const bentoHtml = `
       `;
 
 // reel: horizontal gallery of live work
-const featured = ['AMBRA-RESTAURACJA', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
+const featured = ['AMBRA-RESTAURACJA', 'BRZEG-3D', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
 const reelHtml = `
       <div class="reel__track">${featured.map((s) => {
         const p = byShot[s];
@@ -229,7 +249,7 @@ put('REEL', reelHtml);
 const nProj = groups.reduce((n, g) => n + g.projects.length, 0);
 put('FACTS', `
           <li><b>${nProj}</b><span>${pl(nProj, 'projekt online', 'projekty online', 'projektów online')}</span></li>
-          <li><b>${areas.length}</b><span>${pl(areas.length, 'obszar', 'obszary', 'obszarów')}: strony, landing page, aplikacje, gry</span></li>
+          <li><b>${areas.length}</b><span>${pl(areas.length, 'obszar', 'obszary', 'obszarów')}: strony, landing page, aplikacje, gry i 3D</span></li>
           `);
 put('CONTACT', contactHtml);
 put('DIALOG', dialogHtml);
@@ -240,7 +260,7 @@ writeFileSync('index.html', html);
 const cut = (from, to) => html.slice(html.indexOf(from), to ? html.indexOf(to) : undefined);
 const head = html.slice(0, html.indexOf('<body>') + '<body>'.length);
 const header = cut('<header class="nav"', '<main');
-const contactSec = cut('  <section class="contact"', '</main>');
+const contactSec = cut('  <section class="contact', '</main>');
 const tail = cut('<footer class="foot">');
 const toHome = (s) => s.replace(/href="#(?!kontakt")([\w-]+)"/g, 'href="index.html#$1"').replace(/href="#top"/g, 'href="index.html"');
 for (const [i, a] of areas.entries()) {
@@ -265,14 +285,14 @@ ${toHome(header)}<main id="top" class="subpage">
     <div class="wrap">
       <a class="back" href="index.html#co-buduje"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M9 4.5L3.5 10 9 15.5"/></svg>Strona główna</a>
       <h1 id="sub-title">${emTitle(a)}</h1>
-      <p class="subhero__lead">${esc(a.lead)}</p>
+      <p class="subhero__lead">${nb(a.lead)}</p>
       <nav class="subnav" aria-label="Obszary realizacji">${switcher}</nav>
     </div>
   </section>
 
   <section class="cases subwork" id="realizacje" aria-label="Realizacje">
     <div class="wrap">${gs.map((g) => groupHtml(g, gs.length > 1)).join('')}
-      <a class="next" href="${next.page}"><span>Następny obszar</span><strong>${esc(next.title)}</strong>${arrowR}</a>
+      <a class="next" href="${next.page}"><span>Następny obszar</span><strong>${nb(next.title)}</strong>${arrowR}</a>
     </div>
   </section>
 
