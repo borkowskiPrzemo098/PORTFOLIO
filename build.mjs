@@ -204,7 +204,7 @@ const bentoHtml = `
 
 const nProjAll = allProjects.length;
 // reel: horizontal gallery of live work
-const featured = ['AMBRA-RESTAURACJA', 'TRZCINY', 'BRZEG-3D', 'NASZE-MIEJSCE', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
+const featured = ['AMBRA-RESTAURACJA', 'TRZCINY', 'BALTYK', 'BRZEG-3D', 'NASZE-MIEJSCE', 'salonpieknoscinikola', 'HORYZONT-NIERUCHOMOSCI', 'az-classic-auto', 'az-swiat-kolekcji', 'az-250-lat-usa', 'LEAPY', 'TRZASK-PALARNIA', 'ABYSS', 'NURT-CRM', 'PORCELANA-KLINIKA'].filter((s) => byShot[s]);
 const reelHtml = `
       <div class="reel__track">${featured.map((s) => {
         const p = byShot[s];

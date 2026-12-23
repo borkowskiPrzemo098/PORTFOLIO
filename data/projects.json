@@ -262,6 +262,19 @@
             "Astronomia"
           ],
           "kind": "Projekt autorski"
+        },
+        {
+          "shot": "BALTYK",
+          "url": "https://borkowskiprzemo098.github.io/baltyk-bez-wody/",
+          "title": "Bałtyk bez wody",
+          "category": "Interaktywna opowieść 3D",
+          "desc": "Przewijasz stronę, a z Bałtyku znika woda. Spod niej wyłania się dno odtworzone z prawdziwych pomiarów głębokości i wraki, które na nim leżą. Jest też mapa do samodzielnego zwiedzania.",
+          "tags": [
+            "Three.js",
+            "Edukacja",
+            "Dane"
+          ],
+          "kind": "Projekt autorski"
         }
       ],
       "short": "Portale"
@@ -368,7 +381,7 @@
           "tags": [
             "Expo",
             "TypeScript",
-            "Bez konta"
+            "Offline"
           ],
           "kind": "Projekt autorski"
         }
