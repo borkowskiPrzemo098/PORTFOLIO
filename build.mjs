@@ -189,8 +189,8 @@ const bentoHtml = `
           ${phones(['LEAPY-m2', 'LEAPY-m3', 'SILECZKOMAT-m2'])}
         </a>
         <a class="tile tile--games" href="${areaById.gry.page}">
-          <span class="tile__txt"><span class="tile__k">Gry mobilne</span><strong>Od zręcznościówki po strategię&nbsp;3D.</strong>${go('gry')}</span>
-          ${phones(['ABYSS-m1', 'OSADA-m1', 'LINIA-m2'])}
+          <span class="tile__txt"><span class="tile__k">Gry mobilne</span><strong>Od łamigłówek po strategię&nbsp;3D.</strong>${go('gry')}</span>
+          ${phones(['MERGE-KINGDOM-m1', 'WATERLIGHT-m2', 'SHADOW-SWITCH-m3'])}
         </a>
         <a class="tile tile--3d" href="${areaById['3d'].page}">
           <span class="tile__txt"><span class="tile__k">Konfigurator 3D</span><strong>Dom, który klient składa sam.</strong><span class="tile__d">Dodaje pokoje, zmienia elewację i&nbsp;od razu widzi cenę.</span><span class="tile__go">Zobacz projekt<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></span></span>
