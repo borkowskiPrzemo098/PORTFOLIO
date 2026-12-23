@@ -353,6 +353,24 @@
             "Fitness"
           ],
           "kind": "Projekt autorski"
+        },
+        {
+          "shot": "PANTRY",
+          "phones": [
+            "PANTRY-m1",
+            "PANTRY-m2",
+            "PANTRY-m3"
+          ],
+          "url": "https://borkowskiprzemo098.github.io/pantry/",
+          "title": "PANTRY",
+          "category": "Domowa spiżarnia",
+          "desc": "Pokazuje, co masz w kuchni i co trzeba zjeść najpierw. Podpowiada przepisy z tego, co jest pod ręką, a produkty, które się kończą, dopisuje do listy zakupów.",
+          "tags": [
+            "Expo",
+            "TypeScript",
+            "Bez konta"
+          ],
+          "kind": "Projekt autorski"
         }
       ],
       "short": "Aplikacje mobilne"
